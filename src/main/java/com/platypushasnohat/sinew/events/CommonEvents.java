@@ -71,6 +71,7 @@ public class CommonEvents {
             event.add(entityType, SinewAttributes.MAGIC_RESISTANCE);
             event.add(entityType, SinewAttributes.PROJECTILE_RESISTANCE);
             event.add(entityType, SinewAttributes.FIRE_RESISTANCE);
+            event.add(entityType, SinewAttributes.ELECTRIC_RESISTANCE);
             event.add(entityType, SinewAttributes.NEGATIVE_EFFECT_DURATION);
             event.add(entityType, SinewAttributes.AMMO_SAVE_CHANCE);
             event.add(entityType, SinewAttributes.MANA_CONSERVE_CHANCE);
@@ -164,6 +165,9 @@ public class CommonEvents {
         }
         if (source.is(Tags.DamageTypes.IS_MAGIC)) {
             SinewAttributeUtils.applyDamageResistance(event, SinewAttributes.MAGIC_RESISTANCE);
+        }
+        if (source.is(SinewDamageTypeTags.IS_ELECTRIC)) {
+            SinewAttributeUtils.applyDamageResistance(event, SinewAttributes.ELECTRIC_RESISTANCE);
         }
     }
 

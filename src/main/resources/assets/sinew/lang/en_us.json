@@ -15,6 +15,7 @@
   "attribute.sinew.name.generic.magic_resistance": "Magic Resistance",
   "attribute.sinew.name.generic.fire_resistance": "Fire Resistance",
   "attribute.sinew.name.generic.projectile_resistance": "Projectile Resistance",
+  "attribute.sinew.name.generic.electric_resistance": "Electric Resistance",
   "attribute.sinew.name.generic.negative_effect_duration": "Negative Effect Duration",
   "attribute.sinew.name.generic.ammo_save_chance": "Chance to Save Ammo",
   "attribute.sinew.name.generic.mana_conserve_chance": "Chance to Conserve Mana",
