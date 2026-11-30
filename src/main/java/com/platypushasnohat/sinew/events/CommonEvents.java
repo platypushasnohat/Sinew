@@ -15,6 +15,7 @@ import com.platypushasnohat.sinew.utils.SinewMobEffectUtils;
 import com.platypushasnohat.sinew.utils.SinewSoundUtils;
 import com.platypushasnohat.sinew.world.SinewWorldData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,6 +30,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.player.Player;
@@ -54,30 +56,35 @@ public class CommonEvents {
 
     @SubscribeEvent
     public static void onEntityModifyAttributes(EntityAttributeModificationEvent event) {
-        event.getTypes().forEach(entityType -> {
-            event.add(entityType, SinewAttributes.PROJECTILE_DAMAGE);
-            event.add(entityType, SinewAttributes.AIR_SPEED);
-            event.add(entityType, SinewAttributes.EXPERIENCE_BOOST);
-            event.add(entityType, SinewAttributes.MAGIC_DAMAGE);
-            event.add(entityType, SinewAttributes.DODGE_CHANCE);
-            event.add(entityType, SinewAttributes.LIFESTEAL);
-            event.add(entityType, SinewAttributes.ARMOR_PIERCING);
-            event.add(entityType, SinewAttributes.DAMAGE_RESISTANCE);
-            event.add(entityType, SinewAttributes.FISHING_LUCK);
-            event.add(entityType, SinewAttributes.FISHING_LURE);
-            event.add(entityType, SinewAttributes.FORTUNE);
-            event.add(entityType, SinewAttributes.LOOTING);
-            event.add(entityType, SinewAttributes.AMMO_CONSERVATION);
-            event.add(entityType, SinewAttributes.MAGIC_RESISTANCE);
-            event.add(entityType, SinewAttributes.PROJECTILE_RESISTANCE);
-            event.add(entityType, SinewAttributes.FIRE_RESISTANCE);
-            event.add(entityType, SinewAttributes.NEGATIVE_EFFECT_DURATION);
-            event.add(entityType, SinewAttributes.AMMO_SAVE_CHANCE);
-            event.add(entityType, SinewAttributes.MANA_CONSERVE_CHANCE);
-            event.add(entityType, SinewAttributes.MINION_DAMAGE);
-            event.add(entityType, SinewAttributes.MINION_DURATION);
-            event.add(entityType, SinewAttributes.MINION_SLOTS);
-        });
+        List<Holder<Attribute>> attributes = List.of(
+                SinewAttributes.PROJECTILE_DAMAGE,
+                SinewAttributes.AIR_SPEED,
+                SinewAttributes.EXPERIENCE_BOOST,
+                SinewAttributes.MAGIC_DAMAGE,
+                SinewAttributes.DODGE_CHANCE,
+                SinewAttributes.LIFESTEAL,
+                SinewAttributes.ARMOR_PIERCING,
+                SinewAttributes.DAMAGE_RESISTANCE,
+                SinewAttributes.FISHING_LUCK,
+                SinewAttributes.FISHING_LURE,
+                SinewAttributes.FORTUNE,
+                SinewAttributes.LOOTING,
+                SinewAttributes.AMMO_CONSERVATION,
+                SinewAttributes.MAGIC_RESISTANCE,
+                SinewAttributes.PROJECTILE_RESISTANCE,
+                SinewAttributes.FIRE_RESISTANCE,
+                SinewAttributes.NEGATIVE_EFFECT_DURATION,
+                SinewAttributes.AMMO_SAVE_CHANCE,
+                SinewAttributes.MANA_CONSERVE_CHANCE,
+                SinewAttributes.MINION_DAMAGE,
+                SinewAttributes.MINION_DURATION,
+                SinewAttributes.MINION_SLOTS
+        );
+        event.getTypes().forEach(type -> attributes.forEach(attribute -> {
+            if (!event.has(type, attribute)) {
+                event.add(type, attribute);
+            }
+        }));
     }
 
     @SubscribeEvent
