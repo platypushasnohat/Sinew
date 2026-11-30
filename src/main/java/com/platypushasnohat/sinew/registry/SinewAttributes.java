@@ -33,6 +33,7 @@ public class SinewAttributes {
     public static final DeferredHolder<Attribute, Attribute> MAGIC_RESISTANCE = registerPercentage("magic_resistance", 0.0D, 0.0D, 1.0D);
     public static final DeferredHolder<Attribute, Attribute> FIRE_RESISTANCE = registerPercentage("fire_resistance", 0.0D, 0.0D, 1.0D);
     public static final DeferredHolder<Attribute, Attribute> PROJECTILE_RESISTANCE = registerPercentage("projectile_resistance", 0.0D, 0.0D, 1.0D);
+    public static final DeferredHolder<Attribute, Attribute> ELECTRIC_RESISTANCE = registerPercentage("electric_resistance", 0.0D, 0.0D, 1.0D);
     public static final DeferredHolder<Attribute, Attribute> NEGATIVE_EFFECT_DURATION = registerPercentageNegative("negative_effect_duration", 0.0D, -1024.0D, 1024.0D);
     public static final DeferredHolder<Attribute, Attribute> AMMO_SAVE_CHANCE = registerPercentage("ammo_save_chance", 0.0D, 0.0D, 1.0D);
     public static final DeferredHolder<Attribute, Attribute> MANA_CONSERVE_CHANCE = registerPercentage("mana_conserve_chance", 0.0D, 0.0D, 1.0D);

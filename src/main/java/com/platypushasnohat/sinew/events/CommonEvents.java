@@ -172,6 +172,9 @@ public class CommonEvents {
         if (source.is(Tags.DamageTypes.IS_MAGIC)) {
             SinewAttributeUtils.applyDamageResistance(event, SinewAttributes.MAGIC_RESISTANCE);
         }
+        if (source.is(SinewDamageTypeTags.IS_ELECTRIC)) {
+            SinewAttributeUtils.applyDamageResistance(event, SinewAttributes.ELECTRIC_RESISTANCE);
+        }
     }
 
     @SubscribeEvent
